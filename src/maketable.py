@@ -4,6 +4,7 @@ Nothing in the paper is typed by hand: tables go to paper/table_*.tex and
 scalar claims go to paper/numbers.tex as \\val{key} macros, so the prose and
 the data cannot drift apart.
 """
+import math
 import json
 import os
 
@@ -368,8 +369,9 @@ def numbers(mp, pr, sub_tag):
             if sl:
                 prod.append(e["temperature"] * sl)
         if prod:
-            v["tprodlo"] = f"{min(prod):.3f}"
-            v["tprodhi"] = f"{max(prod):.3f}"
+            # outward-rounded to 2 dp, so the range also holds for the rounded T and slope
+            v["tprodlo"] = f"{math.floor(min(prod) * 100) / 100:.2f}"
+            v["tprodhi"] = f"{math.ceil(max(prod) * 100) / 100:.2f}"
             v["tprodn"] = str(len(prod))
 
     body = "\n".join(
