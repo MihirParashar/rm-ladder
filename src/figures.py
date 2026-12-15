@@ -115,7 +115,7 @@ def fig_concentration():
           "Confidence on balanced\npanels rises with size",
           r"$|p-0.5|$", hline=0.0, hlabel="indifference")
     panel(axes[2], ["multipref", "pmass_majority_3v1"],
-          "Mass on the 3-1 majority\nrises with size",
+          "Mass on the 3–1 majority\nrises with size",
           r"$\mathbb{E}[p_{\mathrm{maj}}]$", hline=0.75, hlabel="human vote share")
     # one legend above the panels, so it never covers data
     fig.legend(*axes[0].get_legend_handles_labels(), frameon=False, ncol=2,

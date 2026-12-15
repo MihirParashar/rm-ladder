@@ -73,7 +73,7 @@ def table_main():
         r"\toprule",
         r"Family & $N$ & Acc.\ & Conf.\ & Mass on & Calib.\ & ECE & AUC flag & Sides w/ & PRISM",
         r"\\",
-        r" & (B) & 3--1 & on 2--2 & 3--1 maj. & slope & & disagree & expert & agree.",
+        r" & (B) & contested & on 2--2 & 3--1 maj. & slope & & disagree & expert & agree.",
         r"\\",
         r"\midrule",
     ]
@@ -102,7 +102,7 @@ def table_main():
 def table_strata():
     """Accuracy against the majority, by annotator-agreement stratum."""
     strata = [("unanimous_4", "4--0"), ("unanimous_3", "3--0"),
-              ("unanimous_2", "2--0"), ("contested", "3--1 / 2--2")]
+              ("unanimous_2", "2--0"), ("contested", "Contested")]
     lines = [
         r"\begin{tabular}{ll" + "c" * len(strata) + r"}",
         r"\toprule",
@@ -133,7 +133,7 @@ def table_data():
         ("Unanimous, 3 decisive votes", vc.get("unanimous_3", 0)),
         ("Unanimous, 2 decisive votes", vc.get("unanimous_2", 0)),
         ("Unanimous, 1 decisive vote", vc.get("unanimous_1", 0)),
-        ("Contested (3--1 or 2--2)", vc.get("contested", 0)),
+        ("Contested (votes on both sides)", vc.get("contested", 0)),
         ("All four annotators tie", vc.get("all_tie", 0)),
     ]
     lines = [
